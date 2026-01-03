@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple expense tracking web application built with React and TypeScript.  
+This app allows users to record daily expenses, filter them by category, and view the total amount spent.
+Click the link to give it a try: https://expense-tracker-eight-tawny-43.vercel.app
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Overview
 
-## React Compiler
+The Expense Tracker lets users:
+- Add expenses with a description, amount, date, and category
+- Filter expenses by category
+- View the total expense based on the selected filter
+- Delete individual expenses from the list
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project focuses on practical React state management and basic TypeScript usage.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Add new expenses
+- Filter expenses by category
+- Automatically calculate total expenses
+- Delete expenses
+- Clean and simple user interface
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech Stack
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- React
+- TypeScript
+- Vite
+- Bootstrap
+- Font Awesome
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or newer recommended)
+- npm
+
+### Installation
+
+1. Clone the repository
+2. cd expense-tracker
+3. npm install
+4. npm run dev
+5. http://localhost:5173
+
+## Project Structure
+src/
+├── Components/
+│   ├── SearchBar.tsx
+│   ├── Price.tsx
+│   ├── DateTime.tsx
+│   └── Category.tsx
+│
+├── App.tsx
+├── App.css
+└── main.tsx
+## Implementation Notes
+- Expenses are stored in React state as an array of objects
+- Category filtering is handled using derived state
+- Total expenses are calculated using map and reduce
+- State updates are handled immutably to ensure proper re-rendering
+
+## Possible Improvements
+- Edit existing expenses
+- Use unique IDs instead of array indexes
+- Persist data using localStorage
+- Add charts or summaries
+- Improve mobile responsiveness and accessibility
+
+### License
+This project is licensed under the MIT License.
+```bash
+git clone https://github.com/your-username/expense-tracker.git
